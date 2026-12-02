@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一相居士｜讀書與簡報書房</title>
+  <meta name="description" content="一相居士個人讀書、研究與簡報作品集書房：收錄《致富心態》、《被討厭的勇氣》、巴菲特紀念冊、兵馬俑深度研究與 AI 時代行動藍圖。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="seal-stamp" aria-hidden="true">一相<br />居士</div>
+        <div class="brand-text">
+          <span class="brand-name">一相居士</span>
+          <span class="brand-sub">讀書・研究・簡報書房</span>
+        </div>
+      </a>
+      <div class="header-controls">
+        <nav class="nav-links" aria-label="主導覽">
+          <a href="#works">精選簡報</a>
+          <a href="#library">典藏書庫 (171)</a>
+          <a href="#quiz">隨堂測驗</a>
+          <a href="#about">關於書房</a>
+        </nav>
+        <div class="font-switcher" role="group" aria-label="字體大小切換">
+          <span class="font-switcher-label">字體</span>
+          <button class="font-btn" data-fs="normal">標準</button>
+          <button class="font-btn active" data-fs="large">大字</button>
+          <button class="font-btn" data-fs="xlarge">特大</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">YIXIANG DIGITAL STUDY</div>
+          <h1>把經典讀薄，<br />把實戰讀厚。</h1>
+          <p class="hero-desc">
+            這裡是「一相居士」的個人讀書與簡報作品集。以清晰架構與東方書房美學，將投資理財、心理哲學、歷史管理與未來趨勢，轉化為看得懂、帶得走的簡報、研究與知識圖卡。
+          </p>
+          <div class="hero-actions">
+            <a href="#library" class="btn btn-primary">探索 171 本典藏書庫</a>
+            <a href="#works" class="btn btn-outline-light">瀏覽精選簡報</a>
+            <a href="#quiz" class="btn btn-outline-light">《致富心態》測驗</a>
+          </div>
+        </div>
+
+        <aside class="hero-plaque" aria-label="書房藏書統計">
+          <div class="hero-plaque-top">
+            <div>
+              <div class="plaque-title">書房典藏總覽</div>
+              <div class="plaque-sub">同步 M6 書庫真源・長期複利更新</div>
+            </div>
+            <div class="seal-stamp large" aria-hidden="true">一相<br />居士</div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-num" id="heroBookCount">171</div>
+              <div class="stat-label">典藏書庫</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">05</div>
+              <div class="stat-label">精選簡報專題</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">60+</div>
+              <div class="stat-label">原創簡報頁數</div>
+            </div>
+          </div>
+          <p class="plaque-note">
+            完整收錄 M6 書庫 171 本深度閱讀書目，以及《致富心態》、《被討厭的勇氣》、巴菲特致敬系列、兵馬俑研究與抗 AI 行動藍圖。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">COLLECTION</div>
+            <h2 class="section-title">作品典藏書架</h2>
+            <p class="section-desc">點擊「精讀預覽」可立即閱讀章節重點與核心金句，已上架簡報可直接下載。</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="作品分類篩選">
+            <button class="filter-btn active" data-filter="all">全部作品</button>
+            <button class="filter-btn" data-filter="finance">財經投資</button>
+            <button class="filter-btn" data-filter="philosophy">心理哲學</button>
+            <button class="filter-btn" data-filter="history">歷史管理</button>
+            <button class="filter-btn" data-filter="future">未來趨勢</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <section id="library" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">SSOT BOOK LIBRARY · SEVEN CURATED SHELVES</div>
+            <h2 class="section-title">一相居士典藏書庫（共 <span id="libraryTotal">171</span> 本）</h2>
+            <p class="section-desc">精選歸類為七大主題書架，支援分館導覽、即時檢索與「書架卡片／精簡目錄」雙模式切換。</p>
+          </div>
+        </div>
+
+        <div class="shelf-overview" id="libraryFilters" role="tablist" aria-label="七大主題書架"></div>
+
+        <div class="library-toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="librarySearch"
+              class="search-input"
+              placeholder="搜尋書名、編號或關鍵字（如：巴菲特、反脆弱、三體、#007）…"
+              aria-label="搜尋書庫"
+            />
+          </div>
+          <div class="toolbar-right">
+            <div class="library-status" id="libraryStatus"></div>
+            <div class="view-toggle" role="group" aria-label="顯示模式">
+              <button class="view-btn active" data-view="cards">▦ 書架卡片</button>
+              <button class="view-btn" data-view="list">☰ 精簡目錄</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="booksContainer"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-head" style="justify-content: center; text-align: center;">
+          <div>
+            <div class="section-tag">INTERACTIVE QUIZ</div>
+            <h2 class="section-title">《致富心態》五題隨堂測驗</h2>
+            <p class="section-desc">花一分鐘測試你的金錢心理學，答完立即看解析與稱號。</p>
+          </div>
+        </div>
+        <div class="quiz-box" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">ABOUT THE STUDY</div>
+            <h2 class="section-title">關於「一相居士」書房</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>書房理念：閱讀 × 實戰 × 結構</h3>
+            <p>
+              好書如果只留在書架上，永遠只是別人的智慧。這座線上書房專注於把投資理財、心理哲學與歷史經典拆解成清楚的簡報架構與圖卡，讓每一次閱讀都能沉澱為真實生活與事業經營的底層判斷力。
+            </p>
+          </div>
+          <div class="about-card">
+            <h3>持續更新的數位資產</h3>
+            <p>
+              在 AI 與資訊爆炸的時代，真正稀缺的不是產出速度，而是經過真實生活驗證的觀點、穩定的品質品味，以及願意為每一份作品署名的責任感。所有內容皆以「一相居士」名義整理歸檔、持續更新。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="seal-stamp" aria-hidden="true">一相<br />居士</div>
+        <div class="brand-text">
+          <span class="brand-name" style="color: var(--text-light);">一相居士</span>
+          <span class="brand-sub" style="color: #9e968a;">讀書與簡報個人作品集</span>
+        </div>
+      </div>
+      <div style="font-size: 13px;">© 2026 一相居士 ｜ 靜態典藏書房</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 22px;"></h3>
+          <div id="modalSub" style="font-size: 12.5px; color: var(--gold); margin-top: 4px;"></div>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <div class="speech-bar" id="speechBar" role="status" aria-live="polite">
+    <span class="speech-bar-title" id="speechTitle">🔊 朗讀中…</span>
+    <button class="speech-btn" id="speechRateBtn">語速：慢 0.85x</button>
+    <button class="speech-btn stop" id="speechStopBtn">停止</button>
+  </div>
+
+  <script src="./books-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
