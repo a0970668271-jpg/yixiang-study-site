@@ -883,11 +883,19 @@ a {
   gap: 8px;
   box-shadow: 0 2px 8px rgba(27, 26, 24, 0.04);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
 }
 
 .book-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
+  border-color: var(--shelf-color, var(--gold));
+}
+
+.book-card:focus-visible,
+.book-row:focus-visible {
+  outline: 2px solid var(--shelf-color, var(--gold));
+  outline-offset: 2px;
 }
 
 .book-top {
@@ -978,6 +986,7 @@ a {
   border-radius: 8px;
   padding: 13px 16px;
   transition: border-color 0.16s ease, background-color 0.16s ease;
+  cursor: pointer;
 }
 
 .book-row:hover {

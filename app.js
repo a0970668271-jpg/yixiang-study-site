@@ -266,7 +266,7 @@ function openModal(workId) {
   if (work.downloadUrl) {
     footerHtml = `<a class="btn btn-primary" href="${encodeURI(work.downloadUrl)}" download>下載簡報 (.pptx)</a>` + footerHtml;
   } else {
-    footerHtml = `<span style="font-size:0.82rem; color:#4f4840; align-self:center; margin-right:auto;">歸檔檔名：${work.fileName}</span>` + footerHtml;
+    footerHtml = `<span style="font-size:0.82rem; color:#4f4840; align-self:center; margin-right:auto;">此份作品尚未開放下載</span>` + footerHtml;
   }
   modalFooter.innerHTML = footerHtml;
   document.getElementById("modalCloseBtn2").addEventListener("click", closeModal);
@@ -280,6 +280,33 @@ function openModal(workId) {
 function closeModal() {
   modalBackdrop.classList.remove("open");
 }
+
+// 書庫卡片：點開看單本介紹
+window.openBookDetail = function openBookDetail(book) {
+  if (!book) return;
+  const numLabel = `#${String(book.num).padStart(3, "0")}`;
+  const isReal = !!(book.summary && book.summary.length > 20);
+  const intro = isReal ? book.summary : "這本書已收入典藏書庫，深度報告正在整理中。";
+  modalTitle.textContent = book.title;
+  modalSub.textContent = `${book.cat} ｜ 典藏編號 ${numLabel}`;
+  modalBody.innerHTML = `
+    <div class="modal-section-title">本書導讀</div>
+    <p style="font-size:15px; color:#24201c; line-height:1.9;">${intro}</p>
+    <div class="modal-section-title">典藏資訊</div>
+    <ul class="modal-list">
+      <li>分類：${book.cat}</li>
+      <li>編號：${numLabel}</li>
+      <li>格式：PDF 深度報告・書房精選・語音導讀</li>
+    </ul>
+    <div class="modal-quote">${isReal ? "完整深度報告（PDF）為典藏內容，未公開下載。" : "這本的深度報告仍在整理中。"}</div>
+  `;
+  modalFooter.innerHTML = `<button class="btn btn-outline-dark" id="modalSpeakBtn">🔊 語音朗讀</button><button class="btn btn-outline-dark" id="modalCloseBtn2">關閉視窗</button>`;
+  document.getElementById("modalCloseBtn2").addEventListener("click", closeModal);
+  document.getElementById("modalSpeakBtn").addEventListener("click", () => {
+    window.speakText(book.title, `第 ${book.num} 本，${book.title}。分類：${book.cat}。${isReal ? book.excerpt : ""}`);
+  });
+  modalBackdrop.classList.add("open");
+};
 
 worksGrid.addEventListener("click", e => {
   const btn = e.target.closest("[data-open]");
@@ -443,7 +470,7 @@ renderQuiz();
     if (b.audio) tags.push(`<span class="book-tag">語音</span>`);
     if (b.tv) tags.push(`<span class="book-tag">精選</span>`);
     return `
-      <article class="book-card" style="--shelf-color:${col}">
+      <article class="book-card" data-book-num="${b.num}" role="button" tabindex="0" aria-label="看《${b.title}》介紹" style="--shelf-color:${col}">
         <div class="book-top">
           <span class="book-num">${numLabel}</span>
           <span class="book-cat">${b.cat}</span>
@@ -462,7 +489,7 @@ renderQuiz();
     const col = colorMap[b.cat] || "#b8924a";
     const numLabel = `#${String(b.num).padStart(3, "0")}`;
     return `
-      <div class="book-row" style="--shelf-color:${col}">
+      <div class="book-row" data-book-num="${b.num}" role="button" tabindex="0" style="--shelf-color:${col}">
         <div class="book-row-left">
           <span class="book-num">${numLabel}</span>
           <span class="book-row-title" title="${b.title}">${b.title}</span>
@@ -558,7 +585,14 @@ renderQuiz();
       return;
     }
     const btn = e.target.closest("[data-toggle-shelf]");
-    if (!btn) return;
+    if (!btn) {
+      const card = e.target.closest("[data-book-num]");
+      if (card) {
+        const book = allBooks.find(b => b.num === Number(card.dataset.bookNum));
+        if (book) window.openBookDetail(book);
+      }
+      return;
+    }
     const key = btn.dataset.toggleShelf;
     if (expandedShelves.has(key)) {
       expandedShelves.delete(key);
